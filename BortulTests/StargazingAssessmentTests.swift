@@ -18,6 +18,16 @@ struct StargazingAssessmentTests {
         }
     }
 
+    @Test func telemetryAndWindowText() {
+        let clear = StargazingAssessment.evaluate(MockWeather.atacama)
+        #expect(clear.windowText(in: MockWeather.atacama.timezone) == "21:00 → 05:00 LOCAL")
+        #expect(clear.windowText(in: "Not/AZone") == nil)
+        #expect(StargazingAssessment.evaluate(MockWeather.beaverton).windowText(in: MockWeather.beaverton.timezone) == nil)
+        let quiet = StargazingAssessment(verdict: .go, score: 100, reasons: [], bestWindow: nil)
+        #expect(quiet.telemetry == "No anomalies reported")
+        #expect(clear.telemetry == clear.reasons.first ?? "No anomalies reported")
+    }
+
     @Test(arguments: [95, 96, 99])
     func thunderstormVeto(code: Int) {
         let result = assess([hour(21), hour(22, code: code)])

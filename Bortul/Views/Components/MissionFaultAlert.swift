@@ -152,7 +152,7 @@ struct MissionFaultAlert: View {
             }
             .fixedSize()
         }
-        .font(.caption2.monospaced().weight(.semibold))
+        .font(MissionTypography.telemetry)
         .tracking(labelTracking)
         .foregroundStyle(MissionPalette.ink.opacity(0.6))
     }
@@ -170,12 +170,12 @@ struct MissionFaultAlert: View {
                 }
             VStack(alignment: .leading, spacing: taglineSpacing) {
                 Text(callout.uppercased())
-                    .font(.title2.monospaced().weight(.heavy))
+                    .font(MissionTypography.verdict)
                     .tracking(calloutTracking)
                     .foregroundStyle(status.tint)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(tagline)
-                    .font(.footnote)
+                    .font(MissionTypography.detail)
                     .foregroundStyle(MissionPalette.ink.opacity(0.85))
             }
             .fixedSize(horizontal: false, vertical: true)
@@ -191,7 +191,7 @@ struct MissionFaultAlert: View {
                 .foregroundStyle(MissionPalette.ink.opacity(0.85))
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .font(.caption2.monospaced())
+        .font(MissionTypography.telemetry)
         .tracking(labelTracking * (dynamicTypeSize.isAccessibilitySize ? 0.15 : 0.6))
     }
 
@@ -206,7 +206,7 @@ struct MissionFaultAlert: View {
             if isHold {
                 Button(action: onDismiss) {
                     Text("STAND DOWN")
-                        .font(.body.monospaced().weight(.semibold))
+                        .font(MissionTypography.command)
                         .tracking(labelTracking)
                         .foregroundStyle(MissionPalette.ink)
                         .frame(maxWidth: .infinity, minHeight: actionHeight)

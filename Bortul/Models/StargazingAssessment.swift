@@ -12,6 +12,17 @@ struct StargazingAssessment: Equatable, Sendable {
     let reasons: [String]
     let bestWindow: DateInterval?
 
+    var telemetry: String { reasons.first ?? "No anomalies reported" }
+
+    func windowText(in timezone: String) -> String? {
+        guard verdict != .noGo, let window = bestWindow,
+              let zone = TimeZone(identifier: timezone) else { return nil }
+        let style = Date.VerbatimFormatStyle(
+            format: "\(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits)",
+            timeZone: zone, calendar: Calendar(identifier: .gregorian))
+        return "\(window.start.formatted(style)) → \(window.end.formatted(style)) LOCAL"
+    }
+
     static func evaluate(_ report: WeatherReport, now: Date? = nil) -> Self {
         guard let zone = TimeZone(identifier: report.timezone) else {
             return unavailable("Unknown forecast time zone")

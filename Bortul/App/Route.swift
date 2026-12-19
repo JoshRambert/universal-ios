@@ -2,6 +2,15 @@ import SwiftUI
 
 public enum Route { case homeView }
 enum HomeNavigation: Hashable { case planet(SavedLocation) }
+enum BottomSheetRoute: Identifiable {
+    case planetDetails(PlanetViewModel)
+
+    var id: ObjectIdentifier {
+        switch self {
+        case .planetDetails(let model): ObjectIdentifier(model)
+        }
+    }
+}
 public enum ModalRoute: String, Identifiable, Equatable {
     case weather
     public var id: String { rawValue }
@@ -12,6 +21,7 @@ public enum ModalRoute: String, Identifiable, Equatable {
 public final class AppCoordinator {
     public private(set) var route: Route = .homeView
     public var modal: ModalRoute?
+    var bottomSheet: BottomSheetRoute?
     public var homePath = NavigationPath()
     private(set) var homeRefreshGeneration = 0
     var errorAlert: ErrorAlert?
@@ -34,7 +44,15 @@ public final class AppCoordinator {
 
     func presentModal(_ modalRoute: ModalRoute) async { modal = modalRoute }
     func dismissModal() { modal = nil }
-    func popToHomeScreen() { homePath = NavigationPath() }
+    func presentPlanetDetails(_ model: PlanetViewModel) {
+        guard bottomSheet == nil, modal == nil, errorAlert == nil else { return }
+        bottomSheet = .planetDetails(model)
+    }
+    func dismissBottomSheet() { bottomSheet = nil }
+    func popToHomeScreen() {
+        dismissBottomSheet()
+        homePath = NavigationPath()
+    }
     func notifyHomeToRefresh() { homeRefreshGeneration += 1 }
 
     func presentErrorAlert(_ message: String, retryAction: (() async -> Void)? = nil) {

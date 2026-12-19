@@ -46,6 +46,16 @@ struct RootView: View {
                     .overlay { faultOverlay(coordinator.errorAlert) }
             }
         }
+        .sheet(item: $coordinator.bottomSheet) { route in
+            switch route {
+            case .planetDetails(let model):
+                PlanetDetailsView(viewModel: model)
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+                    .presentationBackground(.ultraThinMaterial)
+                    .preferredColorScheme(.dark)
+            }
+        }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
             foldability.update(size: size, widthClass: widthClass)
         }
@@ -53,6 +63,7 @@ struct RootView: View {
             foldability.update(size: foldability.size, widthClass: value)
         }
         .buttonStyle(.mission)
+        .font(MissionTypography.body)
     }
 
     private func faultOverlay(_ error: AppCoordinator.ErrorAlert?) -> some View {

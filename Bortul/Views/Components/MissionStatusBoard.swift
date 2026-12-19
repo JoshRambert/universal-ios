@@ -19,7 +19,7 @@ struct MissionStatusBoard: View {
                 Text(cell == .go ? nominalLabel : cell.label)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
-                    .font(.caption2.monospaced().weight(.bold))
+                    .font(MissionTypography.indicator)
                     .tracking(labelTracking)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, boardPadding)

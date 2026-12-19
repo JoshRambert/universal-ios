@@ -41,8 +41,8 @@ struct UniverseStar {
         return (0..<count).map { _ in
             let depth = Double.random(in: 0...1, using: &generator)
             return Self(position: CGPoint(x: CGFloat.random(in: 0...1, using: &generator), y: CGFloat.random(in: 0...1, using: &generator)),
-                        radius: 0.35 + 0.6 * depth * depth,
-                        brightness: 0.10 + 0.38 * depth * depth,
+                        radius: 0.43 + 0.65 * depth * depth,
+                        brightness: 0.15 + 0.35 * depth * depth,
                         tint: tints.randomElement(using: &generator) ?? .white,
                         twinkles: Double.random(in: 0...1, using: &generator) < 0.18,
                         speed: .random(in: 0.4...1.1, using: &generator),

@@ -10,12 +10,8 @@ import Observation
     private(set) var assessment: StargazingAssessment?
 
     var bestWindowText: String? {
-        guard let assessment, assessment.verdict != .noGo, let window = assessment.bestWindow,
-              let zone = report.flatMap({ TimeZone(identifier: $0.timezone) }) else { return nil }
-        let style = Date.VerbatimFormatStyle(
-            format: "\(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits)",
-            timeZone: zone, calendar: Calendar(identifier: .gregorian))
-        return "\(window.start.formatted(style)) → \(window.end.formatted(style)) LOCAL"
+        guard let report else { return nil }
+        return assessment?.windowText(in: report.timezone)
     }
 
     init(location: SavedLocation, service: (any WeatherService)?, coordinator: AppCoordinator) {

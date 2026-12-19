@@ -33,12 +33,12 @@ struct SkyStatusPanel: View {
                     .frame(width: lampSize, height: lampSize)
                 VStack(alignment: .leading, spacing: taglineSpacing) {
                     Text(verdict.callout)
-                        .font(.title2.monospaced().weight(.heavy))
+                        .font(MissionTypography.verdict)
                         .tracking(calloutTracking)
                         .foregroundStyle(verdict.tint)
                         .lineLimit(2)
                     Text(verdict.tagline)
-                        .font(.footnote)
+                        .font(MissionTypography.detail)
                         .foregroundStyle(MissionPalette.ink.opacity(0.85))
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -75,7 +75,7 @@ struct SkyStatusPanel: View {
             }
             .fixedSize()
         }
-        .font(.caption2.monospaced().weight(.semibold))
+        .font(MissionTypography.telemetry)
         .tracking(labelTracking)
         .foregroundStyle(MissionPalette.ink.opacity(0.6))
     }
@@ -90,7 +90,7 @@ struct SkyStatusPanel: View {
                 .fixedSize()
             value()
         }
-        .font(.caption2.monospaced())
+        .font(MissionTypography.telemetry)
         .tracking(labelTracking * 0.6)
     }
 }

@@ -57,11 +57,11 @@ struct PlanetMarker: View {
             VStack(spacing: spacing) {
                 Text(planet.location.name.uppercased())
                     .lineLimit(planet.location.order == nil ? nil : 2)
-                    .font(.subheadline.weight(.semibold))
+                    .font(MissionTypography.location)
                     .tracking(tracking)
                     .foregroundStyle(.white.opacity(0.95))
                 Text(planet.coordinates)
-                    .font(.caption2.monospaced())
+                    .font(MissionTypography.telemetry)
                     .tracking(coordinateTracking)
                     .foregroundStyle(.white.opacity(0.55))
             }

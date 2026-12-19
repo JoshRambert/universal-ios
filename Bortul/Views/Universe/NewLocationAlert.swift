@@ -33,7 +33,7 @@ struct NewLocationAlert: View {
     private var panel: some View {
         VStack(alignment: .leading, spacing: gap) {
             Text("MISSION CONTROL // NEW LOCATION")
-                .font(.caption2.monospaced().weight(.semibold))
+                .font(MissionTypography.telemetry)
                 .tracking(tracking)
                 .accessibilityAddTraits(.isHeader)
             divider
@@ -52,7 +52,7 @@ struct NewLocationAlert: View {
             divider
             actions
         }
-        .font(.footnote.monospaced())
+        .font(MissionTypography.detail)
         .foregroundStyle(MissionPalette.ink)
         .tint(MissionPalette.go)
         .padding(padding)
@@ -69,9 +69,9 @@ struct NewLocationAlert: View {
     private func field(_ label: String, _ text: Binding<String>, _ field: Field, _ error: String?) -> some View {
         let message = viewModel.attempted ? error : nil
         return VStack(alignment: .leading, spacing: gap / 3) {
-            Text(label).accessibilityHidden(true)
+            Text(label).font(MissionTypography.fieldName).accessibilityHidden(true)
             TextField("", text: text)
-                .font(.body.monospaced())
+                .font(field == .name ? MissionTypography.location : MissionTypography.coordinateInput)
                 .padding(.horizontal, gap)
                 .frame(minHeight: max(44, height))
                 .background(.black.opacity(0.42))
@@ -120,7 +120,7 @@ struct NewLocationAlert: View {
             .disabled(waiting)
         }
         .buttonStyle(.plain)
-        .font(.subheadline.monospaced().weight(.bold))
+        .font(MissionTypography.compactCommand)
         .multilineTextAlignment(.center)
     }
 }

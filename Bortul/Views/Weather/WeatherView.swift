@@ -15,22 +15,23 @@ struct WeatherView: View {
 
     var body: some View {
         VStack {
-            Text(viewModel.location.name).font(.headline)
+            Text(viewModel.location.name).font(MissionTypography.title)
             if let current = viewModel.report?.current {
-                Text("\(current.temperature, specifier: "%.0f")°F").font(.largeTitle)
+                Text("\(current.temperature, specifier: "%.0f")°F").font(MissionTypography.temperature)
                 Label(current.weatherCode.description, systemImage: current.weatherCode.symbolName)
+                    .font(MissionTypography.location)
                 if let assessment = viewModel.assessment {
                     SkyStatusPanel(
                         verdict: assessment.verdict,
                         score: assessment.score,
-                        telemetry: assessment.reasons.first ?? "No anomalies reported",
+                        telemetry: assessment.telemetry,
                         window: viewModel.bestWindowText,
                         isSample: viewModel.isSample
                     )
                     .padding(.top)
                 }
             } else {
-                ProgressView("Loading weather")
+                ProgressView { Text("Loading weather").font(MissionTypography.body) }
             }
         }
         .multilineTextAlignment(.center)

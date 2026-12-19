@@ -7,13 +7,18 @@ import WeatherKit
         let scene: ClimateScene
         let condition: String
         let temperature: Double
-        let verdict: StargazingAssessment.Verdict
+        let assessment: StargazingAssessment
+        var verdict: StargazingAssessment.Verdict { assessment.verdict }
+        let bestWindowText: String?
+        let details: PlanetDetails
 
         init(report: WeatherReport, condition: WeatherCondition?, isDaylight: Bool) {
             scene = .scene(for: condition, isDaylight: isDaylight)
             self.condition = (condition?.description ?? report.current.weatherCode.description).uppercased()
             temperature = report.current.temperature
-            verdict = StargazingAssessment.evaluate(report).verdict
+            assessment = StargazingAssessment.evaluate(report)
+            bestWindowText = assessment.windowText(in: report.timezone)
+            details = PlanetDetails(report: report, assessment: assessment)
         }
     }
 
@@ -27,6 +32,19 @@ import WeatherKit
     private let service: (any WeatherService)?
     private let coordinator: AppCoordinator
     private(set) var state: State
+    var isSample: Bool { service == nil }
+
+    var hasWeather: Bool {
+        if case .loaded = state { return true }
+        return false
+    }
+
+    func showDetails() {
+        guard hasWeather else { return }
+        coordinator.presentPlanetDetails(self)
+    }
+
+    func dismissDetails() { coordinator.dismissBottomSheet() }
 
     var scene: ClimateScene {
         if case .loaded(let snapshot) = state { return snapshot.scene }

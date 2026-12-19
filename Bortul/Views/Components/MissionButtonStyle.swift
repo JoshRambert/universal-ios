@@ -53,7 +53,7 @@ private struct MissionButtonFace: View {
         let target = max(44, minimumTarget)
 
         configuration.label
-            .font(.body.monospaced().weight(.heavy))
+            .font(MissionTypography.command)
             .textCase(.uppercase)
             .tracking(tracking)
             .foregroundStyle(foreground)

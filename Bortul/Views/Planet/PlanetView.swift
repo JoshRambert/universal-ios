@@ -16,32 +16,38 @@ struct PlanetView: View {
     @ScaledMetric(relativeTo: .subheadline) private var inset: CGFloat = 26
     @ScaledMetric(relativeTo: .subheadline) private var spacing: CGFloat = 10
     @ScaledMetric(relativeTo: .subheadline) private var tracking: CGFloat = 1.6
-    @ScaledMetric(relativeTo: .largeTitle) private var temperatureSize: CGFloat = 76
 
     var body: some View {
         GeometryReader { geometry in
             ScrollView {
                 VStack(alignment: .leading, spacing: spacing) {
                     Text(viewModel.location.name.uppercased())
-                        .font(.title2.weight(.semibold))
+                        .font(MissionTypography.title)
                     Spacer(minLength: spacing)
                     switch viewModel.state {
                     case .loading:
-                        ProgressView("Loading weather").tint(.white)
+                        ProgressView { Text("Loading weather").font(MissionTypography.body) }.tint(.white)
                     case .failed:
                         Text("WEATHER UNAVAILABLE")
                     case .loaded(let snapshot):
                         Text(snapshot.condition)
                         Text("\(snapshot.temperature, specifier: "%.0f")°F")
-                            .font(.system(size: temperatureSize, weight: .light).monospacedDigit())
+                            .font(MissionTypography.planetTemperature)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
                             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-                        MissionFaultAlert(heading: "SKY STATUS", status: snapshot.verdict.status,
-                                          callout: snapshot.verdict.callout, tagline: snapshot.verdict.tagline)
-                            .tracking(0)
-                            .frame(maxWidth: .infinity)
+                        SkyStatusPanel(
+                            verdict: snapshot.verdict,
+                            score: snapshot.assessment.score,
+                            telemetry: snapshot.assessment.telemetry,
+                            window: snapshot.bestWindowText,
+                            isSample: viewModel.isSample
+                        )
+                        .tracking(0)
+                        .frame(maxWidth: .infinity)
                     }
                 }
-                .font(.subheadline.weight(.semibold))
+                .font(MissionTypography.location)
                 .tracking(tracking)
                 .foregroundStyle(.white)
                 .shadow(color: .black.opacity(0.8), radius: 3, y: 1)
@@ -50,7 +56,29 @@ struct PlanetView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .background { PlanetBackground(scene: viewModel.scene).ignoresSafeArea() }
+        .safeAreaInset(edge: .bottom) {
+            if viewModel.hasWeather {
+                Button(action: viewModel.showDetails) {
+                    Label("Observing details", systemImage: "chevron.up")
+                        .font(MissionTypography.compactCommand)
+                        .foregroundStyle(.white)
+                        .shadow(radius: 3)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .simultaneousGesture(DragGesture().onEnded { drag in
+                    if drag.translation.height < -24,
+                       -drag.translation.height > abs(drag.translation.width) {
+                        viewModel.showDetails()
+                    }
+                })
+            }
+        }
+        .background {
+            PlanetBackground(scene: viewModel.scene, hasWeather: viewModel.hasWeather)
+                .ignoresSafeArea()
+        }
         .preferredColorScheme(.dark)
         .task { await viewModel.observeWeather() }
     }
@@ -58,6 +86,7 @@ struct PlanetView: View {
 
 private struct PlanetBackground: View {
     let scene: ClimateScene
+    let hasWeather: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var enlarged = false
 
@@ -71,7 +100,10 @@ private struct PlanetBackground: View {
                     .id(scene)
                     .transition(.opacity)
             }
-            .animation(.easeInOut(duration: 0.6), value: scene)
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.6), value: scene)
+            .blur(radius: hasWeather ? 0 : 9, opaque: true)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.32)
+                .delay(scene == .overcast ? 0 : 0.6), value: hasWeather)
             .scaleEffect(reduceMotion || !enlarged ? 1 : 1.06)
             .onChange(of: reduceMotion, initial: true) { _, reduced in
                 enlarged = false
