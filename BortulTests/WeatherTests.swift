@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 import Testing
-@testable import Universal
+@testable import Bortul
 
 private struct Reading: DewPointProviding {
     let temperature: Double

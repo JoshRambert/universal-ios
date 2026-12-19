@@ -1,6 +1,6 @@
 import SwiftData
 import Testing
-@testable import Universal
+@testable import Bortul
 
 @MainActor
 struct LocationDraftTests {

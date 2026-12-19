@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 import Testing
-@testable import Universal
+@testable import Bortul
 
 @MainActor
 @Test func universeRoute() async throws {

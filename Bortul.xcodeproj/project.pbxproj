@@ -12,24 +12,24 @@
 			containerPortal = 000000000000000000000001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 000000000000000000000014;
-			remoteInfo = "universal-ios";
+			remoteInfo = "Bortul";
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		000000000000000000000016 /* universal-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "universal-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		000000000000000000000020 /* UniversalTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = UniversalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000016 /* Bortul.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "Bortul.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000020 /* BortulTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = BortulTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		000000000000000000000015 /* Universal */ = {
+		000000000000000000000015 /* Bortul */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Universal;
+			path = Bortul;
 			sourceTree = "<group>";
 		};
-		00000000000000000000001F /* UniversalTests */ = {
+		00000000000000000000001F /* BortulTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = UniversalTests;
+			path = BortulTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -55,8 +55,8 @@
 		000000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
-				000000000000000000000015 /* Universal */,
-				00000000000000000000001F /* UniversalTests */,
+				000000000000000000000015 /* Bortul */,
+				00000000000000000000001F /* BortulTests */,
 				000000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -64,8 +64,8 @@
 		000000000000000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				000000000000000000000016 /* universal-ios.app */,
-				000000000000000000000020 /* UniversalTests.xctest */,
+				000000000000000000000016 /* Bortul.app */,
+				000000000000000000000020 /* BortulTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -73,9 +73,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		000000000000000000000014 /* universal-ios */ = {
+		000000000000000000000014 /* Bortul */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 000000000000000000000017 /* Build configuration list for PBXNativeTarget "universal-ios" */;
+			buildConfigurationList = 000000000000000000000017 /* Build configuration list for PBXNativeTarget "Bortul" */;
 			buildPhases = (
 				00000000000000000000001A /* Sources */,
 				00000000000000000000001B /* Frameworks */,
@@ -86,16 +86,16 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				000000000000000000000015 /* Universal */,
+				000000000000000000000015 /* Bortul */,
 			);
-			name = "universal-ios";
-			productName = "universal-ios";
-			productReference = 000000000000000000000016 /* universal-ios.app */;
+			name = "Bortul";
+			productName = "Bortul";
+			productReference = 000000000000000000000016 /* Bortul.app */;
 			productType = "com.apple.product-type.application";
 		};
-		00000000000000000000001E /* UniversalTests */ = {
+		00000000000000000000001E /* BortulTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 000000000000000000000021 /* Build configuration list for PBXNativeTarget "UniversalTests" */;
+			buildConfigurationList = 000000000000000000000021 /* Build configuration list for PBXNativeTarget "BortulTests" */;
 			buildPhases = (
 				000000000000000000000024 /* Sources */,
 				000000000000000000000025 /* Frameworks */,
@@ -107,11 +107,11 @@
 				000000000000000000000004 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				00000000000000000000001F /* UniversalTests */,
+				00000000000000000000001F /* BortulTests */,
 			);
-			name = UniversalTests;
-			productName = UniversalTests;
-			productReference = 000000000000000000000020 /* UniversalTests.xctest */;
+			name = BortulTests;
+			productName = BortulTests;
+			productReference = 000000000000000000000020 /* BortulTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -121,7 +121,7 @@
 			isa = PBXProject;
 			attributes = {
 			};
-			buildConfigurationList = 00000000000000000000000A /* Build configuration list for PBXProject "universal-ios" */;
+			buildConfigurationList = 00000000000000000000000A /* Build configuration list for PBXProject "Bortul" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -134,8 +134,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				000000000000000000000014 /* universal-ios */,
-				00000000000000000000001E /* UniversalTests */,
+				000000000000000000000014 /* Bortul */,
+				00000000000000000000001E /* BortulTests */,
 			);
 		};
 /* End PBXProject section */
@@ -177,7 +177,7 @@
 /* Begin PBXTargetDependency section */
 		000000000000000000000004 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 000000000000000000000014 /* universal-ios */;
+			target = 000000000000000000000014 /* Bortul */;
 			targetProxy = 000000000000000000000005 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -213,18 +213,22 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = PN9Z6QQB56;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Bortul;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.example.universal-ios";
-				PRODUCT_MODULE_NAME = Universal;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bortul.develop;
+				PRODUCT_MODULE_NAME = Bortul;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = com.bortul.develop;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -233,18 +237,22 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = PN9Z6QQB56;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Bortul;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.example.universal-ios";
-				PRODUCT_MODULE_NAME = Universal;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bortul.mvp;
+				PRODUCT_MODULE_NAME = Bortul;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = com.bortul.mvp;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -255,10 +263,10 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.example.universal-ios.tests";
-				PRODUCT_MODULE_NAME = UniversalTests;
+				PRODUCT_MODULE_NAME = BortulTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/universal-ios.app/universal-ios";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Bortul.app/Bortul";
 			};
 			name = Debug;
 		};
@@ -268,17 +276,17 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.example.universal-ios.tests";
-				PRODUCT_MODULE_NAME = UniversalTests;
+				PRODUCT_MODULE_NAME = BortulTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/universal-ios.app/universal-ios";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Bortul.app/Bortul";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		00000000000000000000000A /* Build configuration list for PBXProject "universal-ios" */ = {
+		00000000000000000000000A /* Build configuration list for PBXProject "Bortul" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				00000000000000000000000E /* Debug */,
@@ -287,7 +295,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		000000000000000000000017 /* Build configuration list for PBXNativeTarget "universal-ios" */ = {
+		000000000000000000000017 /* Build configuration list for PBXNativeTarget "Bortul" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				000000000000000000000018 /* Debug */,
@@ -296,7 +304,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		000000000000000000000021 /* Build configuration list for PBXNativeTarget "UniversalTests" */ = {
+		000000000000000000000021 /* Build configuration list for PBXNativeTarget "BortulTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				000000000000000000000022 /* Debug */,

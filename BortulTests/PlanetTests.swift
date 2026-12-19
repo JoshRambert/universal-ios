@@ -1,7 +1,7 @@
 import Testing
 import UIKit
 import enum WeatherKit.WeatherCondition
-@testable import Universal
+@testable import Bortul
 
 @Test func climateCoverage() {
     let conditions = WeatherCondition.allCases

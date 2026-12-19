@@ -1,5 +1,5 @@
 import Testing
-@testable import Universal
+@testable import Bortul
 
 @MainActor
 @Test func retryableFaultIsHold() {

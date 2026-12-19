@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-@main struct UniversalApp: App {
+@main struct BortulApp: App {
     @State private var coordinator = AppCoordinator()
     @State private var dependencies = AppDependencies()
     @State private var foldabilityService = FoldabilityService()

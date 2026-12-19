@@ -1,6 +1,6 @@
 import SwiftUI
 import Testing
-@testable import Universal
+@testable import Bortul
 
 @Test func layoutModes() {
     for posture in DevicePosture.allCases {

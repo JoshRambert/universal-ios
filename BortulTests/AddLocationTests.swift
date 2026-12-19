@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 import Testing
-@testable import Universal
+@testable import Bortul
 
 actor LocationWeatherStub: WeatherService {
     var calls: [[Double]] = []

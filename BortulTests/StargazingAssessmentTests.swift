@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import Universal
+@testable import Bortul
 
 struct StargazingAssessmentTests {
     @Test func seededLocations() {
